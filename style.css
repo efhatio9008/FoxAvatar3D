@@ -196,3 +196,8 @@ body[data-character="monster"] #openMagnifier{display:none!important}
 .monster-pause{margin:13px 0 0}
 .monster-panel-status{border-top:1px solid #614c6a;padding-top:14px;line-height:1.7}
 @media(max-width:725px){.brand{flex-wrap:wrap;row-gap:4px}.monster-stage-tip{font-size:9px;bottom:10px}}
+
+/* V0.8.1: Purple crystal beast recorded voice control. */
+.monster-voice-button{margin-top:8px;justify-content:flex-start;background:#433057;border-color:#9274af;color:#f4e9ff}
+.monster-voice-button:hover{background:#65487d}
+.monster-voice-status{margin-top:7px;color:#d6c2e5;font-size:11px;line-height:1.65}

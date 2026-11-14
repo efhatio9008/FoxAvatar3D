@@ -10,6 +10,7 @@
   <link rel="stylesheet" href="style.css">
   <script defer src="app.js"></script>
   <script defer src="bgm.js"></script>
+  <script defer src="monster-voice.js"></script>
   <script defer src="snow.js"></script>
   <script defer src="magnifier.js"></script>
   <!-- The first four characters need no additional library. The 3D viewer loads only on the fifth character. -->
@@ -24,11 +25,12 @@
 <body>
   <!-- Music playback is automatic where permitted by the browser; no player buttons. -->
   <audio id="site-bgm" src="1.mp3" preload="auto" autoplay loop playsinline hidden aria-hidden="true"></audio>
+  <audio id="monster-voice" src="assets/crystal_beast_voice.mp3" preload="auto" playsinline hidden aria-hidden="true"></audio>
   <div id="siteSnow" class="site-snow" aria-hidden="true"></div>
   <div class="site">
     <header class="site-head">
       <div class="brand"><span class="brand-emblem" aria-hidden="true">✿</span><span>FOX · SNAKE · CAT · DRAGON · CRYSTAL <small>2.5D</small><small class="dimension-3d">3D</small></span></div>
-      <div class="version">V0.8.0 · FIVE CHARACTERS</div>
+      <div class="version">V0.8.1 · FIVE CHARACTERS</div>
     </header>
     <main class="layout">
       <section class="panel panel-about" aria-label="角色介绍">
@@ -116,6 +118,10 @@
             <button type="button" id="monsterBox" data-monster-motion="box_01" aria-pressed="true">② 拳击 · box_01</button>
           </div>
           <button class="wide-button monster-pause" type="button" id="monsterPause"><span>⏸ 暂停动画</span><kbd>Space</kbd></button>
+          <div class="hairline"></div>
+          <div class="section-head"><span>MONSTER VOICE · 魔兽语音</span><small>RECORDED VOICE</small></div>
+          <button type="button" class="wide-button monster-voice-button" id="monsterVoiceButton">🔊 播放／重播魔兽语音</button>
+          <p class="status-text monster-voice-status" id="monsterVoiceStatus" role="status" aria-live="polite">进入紫晶兽时播放一次；也可手动重播。</p>
           <div class="hairline"></div>
           <div class="section-head"><span>3D CAMERA · 视角控制</span><small>360°</small></div>
           <button class="reset-button" id="monsterReset" type="button">⟳ 重置 3D 视角 <kbd>R</kbd></button>
