@@ -1,4 +1,4 @@
-// V0.8.1: User-recorded crystal beast speech; isolated from 3D/2.5D animation code.
+// V0.8.1 mobile audio fix: User-recorded crystal beast speech; isolated from 3D/2.5D animation code.
 // Entering the 3D character triggers speech once; users can replay manually.
 // On browsers that restrict autoplay, the replay button provides a user-gesture fallback.
 'use strict';
@@ -10,19 +10,27 @@
     if (!voice || !replayButton || !voiceStatus) return;
 
     let selected = document.body.dataset.character === 'monster';
-    let originalBgmVolume = null;
+    let originalBgmState = null;
     let attemptId = 0;
 
     function status(text) { voiceStatus.textContent = text; }
-    function duckBgm() {
-        if (!bgm || originalBgmVolume !== null) return;
-        originalBgmVolume = bgm.volume;
-        bgm.volume = Math.min(originalBgmVolume, 0.18);
+    // iOS Safari ignores setting HTMLMediaElement.volume. Use the media element's
+    // muted flag to silence the BGM reliably on mobile and desktop. Keep the
+    // track running silently so restoring it does not require a new play() call
+    // (which mobile browsers may block without another user gesture).
+    function muteBgm() {
+        if (!bgm) return;
+        if (originalBgmState === null) {
+            originalBgmState = { volume: bgm.volume, muted: bgm.muted };
+        }
+        bgm.muted = true;
+        bgm.volume = 0; // Extra fallback for browsers honoring volume.
     }
     function restoreBgm() {
-        if (!bgm || originalBgmVolume === null) return;
-        bgm.volume = originalBgmVolume;
-        originalBgmVolume = null;
+        if (!bgm || originalBgmState === null) return;
+        bgm.volume = originalBgmState.volume;
+        bgm.muted = originalBgmState.muted;
+        originalBgmState = null;
     }
     function stopVoice() {
         attemptId += 1;
@@ -37,7 +45,7 @@
         // Don't wait for Three.js or the 3D model to finish loading; that loses the user gesture.
         voice.pause();
         try { voice.currentTime = 0; } catch (_) {}
-        duckBgm();
+        muteBgm();
         status('正在播放你录制的紫晶兽语音…');
         try {
             const playback = voice.play();
